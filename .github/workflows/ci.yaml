@@ -21,6 +21,11 @@ on:
         description: Path to CloudFormation parameters file
         required: true
         type: string
+      parameter-overrides:
+        description: 'JSON object of CloudFormation parameter overrides merged over the parameters file, e.g. {"ArtifactObjectVersion":"abc123"}. Values must be strings, numbers or booleans.'
+        required: false
+        type: string
+        default: "{}"
 
 permissions:
   actions: write
@@ -77,12 +82,13 @@ jobs:
       group: ${{ github.workflow }}-ci
       cancel-in-progress: true
     needs: generate-stack-suffix
-    uses: subhamay-bhattacharyya-gha/cfn-deploy-wf/.github/workflows/cfn-deploy.yaml@v1.4.0
+    uses: subhamay-bhattacharyya-gha/cfn-deploy-wf/.github/workflows/cfn-deploy.yaml@v1.5.0
     with:
       environment: ${{ inputs.environment }}
       stack-name: ${{ inputs.stack-name }}-${{ needs.generate-stack-suffix.outputs.suffix }}
       parameters-file: ${{ inputs.parameters-file }}
       template-file: ${{ inputs.template-file }}
+      parameter-overrides: ${{ inputs.parameter-overrides }}
 
   delete-cloudformation-stack:
     name: Delete CloudFormation Stack

@@ -26,24 +26,24 @@ This reusable workflow automates the deployment and cleanup of AWS CloudFormatio
 **Workflow Features:**
 
 - Automatic generation of unique 10-character random suffix for stack naming
-- Deploys CloudFormation stacks using the [cfn-deploy-wf](https://github.com/subhamay-bhattacharyya-gha/cfn-deploy-wf) workflow
+- Deploys CloudFormation stacks using the [cfn-deploy-wf](https://github.com/subhamay-bhattacharyya-gha/cfn-deploy-wf) workflow (pinned to `v1.5.0`)
+- Optional CloudFormation parameter overrides, merged over the parameters file at deploy time
 - Cleans up stacks using the [cfn-delete-wf](https://github.com/subhamay-bhattacharyya-gha/cfn-delete-wf) workflow on successful deployment
-- AWS OIDC authentication support for secure credential-less deployments
-- Support for nested CloudFormation templates via S3 bucket
+- AWS OIDC authentication support for secure credential-less deployments (AWS settings come from the caller's GitHub environment)
 
 ---
 
 ## Inputs
 
-| Name                      | Description                                              | Required | Default |
-|---------------------------|----------------------------------------------------------|----------|---------|
-| `aws-region`              | AWS region for stack deployment                          | Yes      | —       |
-| `aws-account-id`          | AWS account ID for OIDC role assumption                  | Yes      | —       |
-| `oidc-role-name`          | AWS IAM role name for OIDC authentication                | Yes      | —       |
-| `cfn-templates-s3-bucket` | S3 bucket name for CloudFormation nested templates       | Yes      | —       |
-| `stack-name`              | Base CloudFormation stack name (suffix will be appended) | Yes      | —       |
-| `template-file`           | Path to CloudFormation template file in repository       | Yes      | —       |
-| `parameters-file`         | Path to CloudFormation parameters JSON file              | Yes      | —       |
+| Name                 | Description                                                                                                                                                        | Required | Default |
+|----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|---------|
+| `environment`        | GitHub environment name used for the jobs (supplies the AWS variables and secrets)                                                                                 | No       | `ci`    |
+| `stack-name`         | Base CloudFormation stack name (a 10-character random suffix is appended)                                                                                          | Yes      | —       |
+| `template-file`      | Path to CloudFormation template file in the calling repository                                                                                                     | Yes      | —       |
+| `parameters-file`    | Path to CloudFormation parameters JSON file in the calling repository                                                                                              | Yes      | —       |
+| `parameter-overrides`| JSON object of parameter overrides merged over the parameters file, e.g. `{"ArtifactObjectVersion":"abc123"}`. Values must be strings, numbers or booleans.        | No       | `"{}"`  |
+
+Values that are only known at runtime (for example an S3 object version ID produced by an earlier step) can be passed through `parameter-overrides` instead of being committed to the parameters file.
 
 ---
 
@@ -63,14 +63,34 @@ jobs:
   deploy:
     uses: subhamay-bhattacharyya-gha/cfn-ci-build-reusable-wf/.github/workflows/ci.yaml@main
     with:
-      aws-region: us-east-1
-      aws-account-id: '123456789012'
-      oidc-role-name: github-actions-role
-      cfn-templates-s3-bucket: my-cfn-templates-bucket
+      environment: ci
       stack-name: my-vpc-stack
       template-file: templates/vpc-networking.yaml
       parameters-file: parameters/vpc-params.json
 ```
+
+### Passing parameter overrides
+
+```yaml
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    outputs:
+      version-id: ${{ steps.upload.outputs.version-id }}
+    steps:
+      # ... upload the artifact to a versioned S3 bucket and set version-id ...
+
+  deploy:
+    needs: package
+    uses: subhamay-bhattacharyya-gha/cfn-ci-build-reusable-wf/.github/workflows/ci.yaml@main
+    with:
+      stack-name: aws-lambda-layer-boto3-common
+      template-file: templates/layer.yaml
+      parameters-file: parameters/layer-params.json
+      parameter-overrides: '{"ArtifactObjectVersion":"${{ needs.package.outputs.version-id }}"}'
+```
+
+Keys in `parameter-overrides` replace matching entries from the parameters file; keys not in the file are added. Callers that omit the input get no overrides.
 
 ## License
 
