@@ -1,3 +1,11 @@
+# [1.2.0](https://github.com/subhamay-bhattacharyya-gha/cfn-ci-build-reusable-wf/compare/v1.1.0...v1.2.0) (2026-12-29)
+
+
+### Features
+
+* add issue templates for bug reports and feature requests; fix typo in README ([1cf36f5](https://github.com/subhamay-bhattacharyya-gha/cfn-ci-build-reusable-wf/commit/1cf36f5685eae0b488a8310b628a4c1886417621))
+* add pull request template for consistent contributions ([db28898](https://github.com/subhamay-bhattacharyya-gha/cfn-ci-build-reusable-wf/commit/db2889883ba474518c79856f8b1967c68c2da6dd))
+
 # [1.1.0](https://github.com/subhamay-bhattacharyya-gha/cfn-ci-build-reusable-wf/compare/v1.0.0...v1.1.0) (2026-12-29)
 
 
