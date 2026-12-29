@@ -1,3 +1,11 @@
+# [1.1.0](https://github.com/subhamay-bhattacharyya-gha/cfn-ci-build-reusable-wf/compare/v1.0.0...v1.1.0) (2026-12-29)
+
+
+### Features
+
+* add optional parameter overrides for CloudFormation deployment ([19772ef](https://github.com/subhamay-bhattacharyya-gha/cfn-ci-build-reusable-wf/commit/19772efd9fce9b46cab4c5b9f57b9a92c9f609b9))
+* update Node.js version to 26 for semantic-release compatibility ([ea9f087](https://github.com/subhamay-bhattacharyya-gha/cfn-ci-build-reusable-wf/commit/ea9f0872549e41202644ca777450e7074e473ba9))
+
 # 1.0.0 (2026-09-24)
 
 
