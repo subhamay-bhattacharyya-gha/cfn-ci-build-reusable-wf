@@ -1,4 +1,4 @@
-# GitHub  Workflow: ClouudFormation CI Build
+# GitHub  Workflow: CloudFormation CI Build
 
 <!-- Row 1: Status - Most Important -->
 [![Release](https://github.com/subhamay-bhattacharyya-gha/cfn-ci-build-reusable-wf/actions/workflows/release.yaml/badge.svg)](https://github.com/subhamay-bhattacharyya-gha/cfn-ci-build-reusable-wf)&nbsp;[![GitHub Action](https://img.shields.io/badge/GitHub-Action-blue?logo=github)](https://github.com/subhamay-bhattacharyya-gha/cfn-ci-build-reusable-wf)&nbsp;[![Issues](https://img.shields.io/github/issues/subhamay-bhattacharyya-gha/cfn-ci-build-reusable-wf)](https://github.com/subhamay-bhattacharyya-gha/cfn-ci-build-reusable-wf/issues)&nbsp;[![Last Commit](https://img.shields.io/github/last-commit/subhamay-bhattacharyya-gha/cfn-ci-build-reusable-wf)](https://github.com/subhamay-bhattacharyya-gha/cfn-ci-build-reusable-wf/commits)
